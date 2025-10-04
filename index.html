@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebChat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Overlay for mobile -->
+    <div class="overlay" id="overlay"></div>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button class="new-chat-btn" onclick="startNewChat()" title="แชทใหม่">
+                    ➕
+                </button>
+            </div>
+            <div class="sidebar-content">
+                <div class="menu-icon-item" title="ประวัติการสนทนา">💬</div>
+                <div class="menu-icon-item" title="ตั้งค่า">⚙️</div>
+                <div class="menu-icon-item" title="ช่วยเหลือ">❓</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="top-bar">
+                <button class="toggle-sidebar" onclick="toggleSidebar()">
+                    ☰
+                </button>
+                <button class="share-btn">Share</button>
+            </div>
+
+            <div class="chat-area" id="chatArea">
+                <!-- Welcome Screen -->
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-icon">✨</div>
+                    <h1 class="welcome-title">สวัสดีครับ ยินดีต้อนรับ!</h1>
+                    <p class="welcome-subtitle">ฉันพร้อมตอบคำถามของคุณแล้ว มีอะไรให้ช่วยไหมครับ? 😊</p>
+                </div>
+
+                <!-- Chat Messages -->
+                <div class="chat-messages hidden" id="chatMessages"></div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <div id="selectedFilePreview"></div>
+                    <div class="input-box">
+                        <button class="attach-btn" onclick="document.getElementById('fileInput').click()">
+                            ➕
+                        </button>
+                        <input type="file" id="fileInput" accept="*/*">
+                        <textarea 
+                            id="messageInput" 
+                            placeholder="ฉันช่วยอะไรคุณได้บ้างวันนี้?"
+                            rows="1"
+                            onkeydown="handleKeyDown(event)"
+                        ></textarea>
+                        <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                            ⬆
+                        </button>
+                    </div>
+                    <div class="input-footer">
+                        <select class="model-selector">
+                            <option>Chat</option>
+                            <option>Code</option>
+                            <option>Ai Generator</option>
+                        </select>
+                        <span>เป็นWebChat จำลองที่สร้างขึ้นเอง เพื่อการถ่ายทำ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
